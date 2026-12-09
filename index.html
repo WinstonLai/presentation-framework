@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation Frameworks</title>
+  <meta name="description" content="A field guide to presentation frameworks: explanations, example slide outlines, a framework picker, and AI-ready prompts to build decks in the framework you choose.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M8 22h16M10 22V14M16 22V9M22 22v-5' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">▲</span> Presentation Frameworks</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="home">Frameworks</a>
+        <a href="#/compare" data-nav="compare">Compare</a>
+        <a href="#/wizard" data-nav="wizard">Find my framework</a>
+        <a href="#/builder" data-nav="builder">AI prompt builder</a>
+      </nav>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="view" id="view-home" aria-label="Frameworks">
+      <div class="container">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">A field guide for presenters &amp; AI agents</div>
+            <h1>Pick the right structure. Let AI build the slides.</h1>
+            <p class="lead">Compare common presentation frameworks, see example outlines for each, find the one that fits your audience and goal, then copy a ready-made prompt that tells an AI agent to build your deck in that framework.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#/wizard">Find my framework →</a>
+              <a class="btn" href="#catalog">Browse all frameworks</a>
+            </div>
+            <div class="stats" id="heroStats"></div>
+          </div>
+          <div class="card hero-stage">
+            <div class="dg-host" id="heroDiagram"></div>
+            <div class="hero-caption" id="heroCaption"></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="how">
+            <div class="card"><div class="num">1</div><h3>Learn</h3><p class="muted">What each framework is, its stages, and where it came from.</p></div>
+            <div class="card"><div class="num">2</div><h3>See examples</h3><p class="muted">A realistic slide-by-slide outline for every framework.</p></div>
+            <div class="card"><div class="num">3</div><h3>Choose</h3><p class="muted">Compare on 13 criteria, or answer 6 questions in the picker.</p></div>
+            <div class="card"><div class="num">4</div><h3>Prompt your AI</h3><p class="muted">Copy a prompt that makes an AI agent follow the framework.</p></div>
+          </div>
+        </div>
+
+        <div class="section" id="catalog">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">The collection</div>
+              <h2>All frameworks</h2>
+              <p class="muted">Filter by category, goal or audience. Click a card for the full explanation, an example outline and its AI prompt.</p>
+            </div>
+          </div>
+          <div class="filters">
+            <div class="filter-row">
+              <input class="search" id="search" type="search" placeholder="Search frameworks, e.g. story, data, pitch…" aria-label="Search frameworks">
+              <select class="select" id="goalFilter" aria-label="Filter by goal"></select>
+              <select class="select" id="audFilter" aria-label="Filter by audience"></select>
+            </div>
+            <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
+          </div>
+          <div class="grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section class="view" id="view-detail" aria-label="Framework detail">
+      <div class="container" id="detailRoot"></div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="view" id="view-compare" aria-label="Compare frameworks">
+      <div class="container" id="compareRoot"></div>
+    </section>
+
+    <!-- WIZARD -->
+    <section class="view" id="view-wizard" aria-label="Find my framework">
+      <div class="container" id="wizardRoot"></div>
+    </section>
+
+    <!-- BUILDER -->
+    <section class="view" id="view-builder" aria-label="AI prompt builder">
+      <div class="container">
+        <div class="eyebrow">For AI agents</div>
+        <h1>AI prompt builder</h1>
+        <p class="muted" style="max-width:720px">Choose a framework and describe your presentation. You get a structured prompt you can paste into Claude, ChatGPT, Gemini, Copilot or any slide-building agent. It sets out the framework's stages, its rules and the output format, so the agent builds the deck in that framework.</p>
+        <div id="builderRoot" class="section" style="margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Presentation Frameworks: a static, open reference. Framework names belong to their authors. Each example is illustrative.</div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/prompt.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/detail.js"></script>
+  <script src="assets/js/compare.js"></script>
+  <script src="assets/js/wizard.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
