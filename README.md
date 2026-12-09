@@ -2,6 +2,8 @@
 
 A static website collecting common presentation frameworks, built to help people (and the AI agents working for them) structure slide decks for the right audience.
 
+**Live site: https://winstonlai.github.io/presentation-framework/**
+
 **Features**
 
 - **Framework library**: 19 frameworks in 6 categories (executive & decisions, persuasion, storytelling, teaching, reporting, pitching). Each comes with an explanation, its origin, an animated diagram and its stages.
@@ -64,4 +66,4 @@ Then run `node scripts/validate.js`.
 
 ## Deploy (GitHub Pages)
 
-`.github/workflows/pages.yml` validates the data and publishes the site on every push to `main`. Enable it once under **Settings → Pages → Source: GitHub Actions**.
+`.github/workflows/pages.yml` validates the data and publishes the site to https://winstonlai.github.io/presentation-framework/ on every push to `main`. Pages is already enabled for this repo (**Settings → Pages → Source: GitHub Actions**); a fork has to enable it once the same way.
