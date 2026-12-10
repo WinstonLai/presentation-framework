@@ -31,7 +31,7 @@
         out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="' + SERIES[k] + '"><title>' + esc(fw.name + " · " + c.label + ": " + fw.scores[c.id] + "/5") + "</title></circle>";
       });
     });
-    return '<svg viewBox="-120 -24 ' + (size + 240) + " " + (size + 48) + '" role="img" aria-label="Radar chart of ' + esc(fws.map(function (f) { return f.name; }).join(", ")) + '">' + out + "</svg>";
+    return '<svg viewBox="-120 -24 ' + (size + 240) + " " + (size + 48) + '" role="img" aria-label="' + (fws.length ? "Radar chart of " + esc(fws.map(function (f) { return f.name; }).join(", ")) : "Empty radar chart") + '">' + out + "</svg>";
   }
 
   /* Heatmap */
@@ -80,6 +80,8 @@
   function renderRadar(root) {
     var fws = selected.map(UI.byId);
     root.querySelector("#cmpRadar").innerHTML = radar(fws, { size: 460 });
+    root.querySelector("#cmpCount").textContent = fws.length + " of 3 selected";
+    root.querySelector("#cmpReset").disabled = !fws.length;
     root.querySelectorAll(".pick-list input").forEach(function (inp) {
       var k = selected.indexOf(inp.value);
       inp.checked = k >= 0;
@@ -115,7 +117,9 @@
         '<div class="card pad heat-wrap"><table class="heat"></table></div></div>' +
 
       '<div class="section"><div class="section-head"><div><div class="eyebrow">Side by side</div><h2>Radar comparison</h2><p class="muted">Pick up to 3 frameworks.</p></div></div>' +
-        '<div class="radar-wrap"><div class="card pad"><div class="pick-list">' +
+        '<div class="radar-wrap"><div class="card pad">' +
+          '<div class="pick-head"><span class="muted" id="cmpCount" role="status"></span><button type="button" class="btn btn-sm" id="cmpReset">✕ Reset selection</button></div>' +
+          '<div class="pick-list">' +
           PF.FRAMEWORKS.map(function (f) { return '<label><input type="checkbox" value="' + f.id + '"><span class="sw"></span>' + esc(f.name) + "</label>"; }).join("") +
         '</div></div><div class="card pad"><div class="radar" id="cmpRadar"></div><div id="cmpTable"></div></div></div></div>';
 
@@ -135,6 +139,10 @@
       var v = e.target.value, k = selected.indexOf(v);
       if (e.target.checked && k < 0 && selected.length < 3) selected.push(v);
       if (!e.target.checked && k >= 0) selected.splice(k, 1);
+      renderRadar(root);
+    });
+    root.querySelector("#cmpReset").addEventListener("click", function () {
+      selected = [];
       renderRadar(root);
     });
     renderRadar(root);

@@ -21,6 +21,20 @@
     }).join("\n");
   }
 
+  // Shared with the agent skill export (skill.js).
+  var SLIDE_FORMAT = [
+    "- **Slide N, [Stage]**",
+    "- **Title**: a clear headline (a full-sentence takeaway where the framework calls for it)",
+    "- **On-slide content**: at most 40 words, in short bullets or phrases",
+    "- **Visual**: a specific chart, diagram, image, or layout suggestion",
+    "- **Speaker notes**: 2–4 sentences of what to say"
+  ];
+  var CHECKS = [
+    "Every slide maps to exactly one framework stage, and all stages are present in order.",
+    "The key message is unmistakable by the end of the deck.",
+    "Do not invent statistics. Where data is missing, insert a clearly marked [PLACEHOLDER]."
+  ];
+
   // Returns the template with {{placeholders}}.
   function template(fw) {
     return [
@@ -53,17 +67,13 @@
       "3. Finally, list any assumptions you made and any data or assets you still need from me.",
       "",
       "## Output format for each slide",
-      "- **Slide N, [Stage]**",
-      "- **Title**: a clear headline (a full-sentence takeaway where the framework calls for it)",
-      "- **On-slide content**: at most 40 words, in short bullets or phrases",
-      "- **Visual**: a specific chart, diagram, image, or layout suggestion",
-      "- **Speaker notes**: 2–4 sentences of what to say",
+      SLIDE_FORMAT.join("\n"),
       "",
       "## Quality checklist (verify before answering)",
-      "- Every slide maps to exactly one framework stage, and all stages are present in order.",
-      "- The key message is unmistakable by the end of the deck.",
+      "- " + CHECKS[0],
+      "- " + CHECKS[1],
       "- Content is tailored to {{audience}} and fits {{duration}}.",
-      "- Do not invent statistics. Where data is missing, insert a clearly marked [PLACEHOLDER]."
+      "- " + CHECKS[2]
     ].join("\n");
   }
 
@@ -90,8 +100,8 @@
     try { document.execCommand("copy"); } catch (e) { /* user can still select manually */ }
     document.body.removeChild(ta);
   }
-  function download(name, text) {
-    var blob = new Blob([text], { type: "text/markdown" });
+  function download(name, data, type) {
+    var blob = new Blob([data], { type: type });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click();
@@ -132,10 +142,18 @@
         '<div class="prompt-out">' +
           '<div class="prompt-actions">' +
             '<button type="button" class="btn btn-primary btn-sm" data-act="copy">⧉ Copy prompt</button>' +
-            '<button type="button" class="btn btn-sm" data-act="download">↓ Download .md</button>' +
+            '<button type="button" class="btn btn-sm" data-act="skill">↓ Download agent skill</button>' +
             '<span class="toast" role="status">Copied!</span>' +
             '<span class="muted" style="margin-left:auto;font-size:.8rem"><span class="ph" style="padding:0 4px">[field]</span> still to fill</span>' +
           "</div>" +
+          '<details class="skill-help"><summary>How to use the agent skill</summary>' +
+            "<p>The download is a <code>.zip</code> holding a reusable skill in the open <a href=\"https://agentskills.io\" target=\"_blank\" rel=\"noopener\">Agent Skills</a> format. It asks for your brief each time, so the form fields aren't saved in it.</p>" +
+            "<ul>" +
+              "<li><b>Claude (web or desktop)</b>: open Plugins (or Customize → Skills) and upload the zip. Code execution must be turned on.</li>" +
+              "<li><b>Claude Code</b>: unzip into <code>~/.claude/skills/</code></li>" +
+              "<li><b>OpenAI Codex, Gemini CLI, GitHub Copilot</b>: unzip into <code>~/.agents/skills/</code></li>" +
+              "<li><b>Other agents</b>: unzip into the tool's skills folder, or attach <code>SKILL.md</code> to the chat.</li>" +
+            "</ul></details>" +
           '<pre tabindex="0" aria-label="Generated prompt"></pre>' +
         "</div>" +
       "</div>";
@@ -151,13 +169,14 @@
     var sel = root.querySelector("#" + uid + "-fw");
     if (sel) sel.addEventListener("change", function () { fwId = sel.value; render(); });
     root.querySelector('[data-act="copy"]').addEventListener("click", function () { copyText(buildPrompt(current(), values), toast); });
-    root.querySelector('[data-act="download"]').addEventListener("click", function () {
-      download(current().id + "-deck-prompt.md", buildPrompt(current(), values));
+    root.querySelector('[data-act="skill"]').addEventListener("click", function () {
+      var fw = current();
+      download(window.PFSkill.name(fw) + ".zip", window.PFSkill.build(fw), "application/zip");
     });
     render();
 
     return { setFramework: function (id) { fwId = id; if (sel) sel.value = id; render(); } };
   }
 
-  window.PFPrompt = { buildPrompt: buildPrompt, template: template, mount: mount, FIELDS: FIELDS };
+  window.PFPrompt = { buildPrompt: buildPrompt, template: template, mount: mount, FIELDS: FIELDS, stageList: stageList, SLIDE_FORMAT: SLIDE_FORMAT, CHECKS: CHECKS };
 })();

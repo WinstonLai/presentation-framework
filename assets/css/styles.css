@@ -255,6 +255,10 @@ select.select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(-
 .prompt-out .ph { background: color-mix(in srgb, var(--warn) 22%, transparent); border-radius: 4px; padding: 0 3px; }
 .prompt-out .filled { background: var(--accent-soft); border-radius: 4px; padding: 0 3px; }
 .prompt-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+.skill-help { margin-bottom: 10px; font-size: 0.85rem; }
+.skill-help summary { cursor: pointer; color: var(--muted); }
+.skill-help ul { padding-left: 18px; }
+.skill-help code { overflow-wrap: anywhere; }
 .toast { font-size: 0.85rem; color: var(--good); font-weight: 700; opacity: 0; transition: opacity 0.2s; }
 .toast.show { opacity: 1; }
 
@@ -278,6 +282,7 @@ table.heat { border-collapse: separate; border-spacing: 3px; min-width: 900px; w
 @media (max-width: 860px) { .radar-wrap { grid-template-columns: 1fr; } }
 .radar svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
 .radar polygon.series { transition: all 0.5s ease; }
+.pick-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.85rem; }
 .pick-list { display: grid; gap: 6px; max-height: 440px; overflow-y: auto; }
 .pick-list label { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 0.9rem; background: var(--surface); }
 .pick-list label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }

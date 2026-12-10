@@ -10,7 +10,8 @@ A static website collecting common presentation frameworks, built to help people
 - **Example outlines**: a realistic slide-by-slide outline for every framework, shown in a small deck player (play, prev/next, arrow keys).
 - **Evaluation**: every framework is scored from 1 to 5 on 13 criteria. The Compare view has a decision tree, a sortable heatmap and a radar chart for up to 3 frameworks.
 - **Find my framework**: a 6-question picker that ranks the frameworks, gives a match % and explains why each one fits.
-- **AI prompt builder**: a copy-ready prompt per framework that sets out the stages, rules, pitfalls, output format and a quality checklist. Answers from the picker fill it in automatically. You can copy it or download it as `.md`.
+- **AI prompt builder**: a copy-ready prompt per framework that sets out the stages, rules, pitfalls, output format and a quality checklist. Answers from the picker fill it in automatically.
+- **Agent skills**: download any framework as an [Agent Skills](https://agentskills.io) zip (`SKILL.md` plus a worked example) and import it into Claude, Claude Code, Codex, Gemini CLI, GitHub Copilot or another compatible agent.
 
 No build step and no dependencies. It's plain HTML, CSS and JS, and it also works when opened straight from `file://`.
 
@@ -27,7 +28,7 @@ python3 -m http.server 8000
 node scripts/validate.js
 ```
 
-This checks that every framework has all the required fields, valid scores, at least 5 example slides, a diagram that renders and a prompt with no leftover placeholders. It also checks that sample personas get sensible top-3 results from the picker. CI runs it before every deploy.
+This checks that every framework has all the required fields, valid scores, at least 5 example slides, a diagram that renders, a prompt with no leftover placeholders and a spec-compliant agent skill. It also checks that sample personas get sensible top-3 results from the picker. CI runs it before every deploy.
 
 ## Project layout
 
@@ -41,6 +42,7 @@ assets/js/detail.js      framework detail page + deck player
 assets/js/compare.js     decision tree, heatmap, radar
 assets/js/wizard.js      picker + scoring
 assets/js/prompt.js      prompt template + builder UI
+assets/js/skill.js       agent skill export (zip)
 assets/js/app.js         hash router, theme toggle
 scripts/validate.js      data + scoring checks
 ```

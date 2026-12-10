@@ -3,13 +3,14 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
-const ctx = { window: {}, console };
+const ctx = { window: {}, console, TextEncoder };
 ctx.window.matchMedia = () => ({ matches: false });
 vm.createContext(ctx);
 for (const f of ["data.js", "diagrams.js"]) vm.runInContext(fs.readFileSync(path.join(root, "assets/js", f), "utf8"), ctx);
 // Minimal stubs so wizard/prompt modules can load headless.
 ctx.window.PFUI = { byId: id => ctx.window.PF.FRAMEWORKS.find(f => f.id === id) };
 vm.runInContext(fs.readFileSync(path.join(root, "assets/js/prompt.js"), "utf8"), ctx);
+vm.runInContext(fs.readFileSync(path.join(root, "assets/js/skill.js"), "utf8"), ctx);
 vm.runInContext(fs.readFileSync(path.join(root, "assets/js/wizard.js"), "utf8"), ctx);
 
 const PF = ctx.window.PF;
@@ -32,6 +33,14 @@ for (const fw of PF.FRAMEWORKS) {
   const prompt = ctx.window.PFPrompt.buildPrompt(fw, { topic: "T", audience: "A", goal: "G", duration: "D", slideCount: "N", keyMessage: "K", context: "C" });
   const left = prompt.match(/\{\{\w+\}\}|\[(topic|audience|goal|duration|slideCount|keyMessage|context)\]/g);
   if (left) errors.push(`${fw.id}: unfilled placeholders ${left.join(",")}`);
+  // Agent Skills spec: name is lowercase/digits/single hyphens and matches the folder; description stays within claude.ai's 200.
+  const name = ctx.window.PFSkill.name(fw);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64) errors.push(`${fw.id}: invalid skill name ${name}`);
+  const md = ctx.window.PFSkill.files(fw)[0];
+  if (md.path !== `${name}/SKILL.md`) errors.push(`${fw.id}: skill folder must match its name`);
+  const front = md.text.match(/^---\nname: (.+)\ndescription: (".*")\n---\n/);
+  if (!front || front[1] !== name || JSON.parse(front[2]).length > 200) errors.push(`${fw.id}: bad skill frontmatter`);
+  for (const f of ctx.window.PFSkill.files(fw)) if (/undefined|NaN|\{\{/.test(f.text)) errors.push(`${fw.id}: broken text in ${f.path}`);
 }
 for (const q of PF.WIZARD) for (const o of q.options) for (const k of Object.keys(o.w)) if (!PF.CRITERIA.find(c => c.id === k)) errors.push(`wizard ${q.id}.${o.id}: unknown criterion ${k}`);
 
