@@ -13,17 +13,19 @@ python3 -m http.server 8000      # serve locally → http://localhost:8000
 node scripts/validate.js         # the only test suite: data integrity + wizard ranking checks
 ```
 
-`validate.js` loads the browser scripts into a Node `vm` context (with stubbed `window`), so it exercises the real `data.js`, `diagrams.js`, `prompt.js` and `wizard.js`. CI runs it before every deploy; a failure blocks publishing.
+`validate.js` loads the browser scripts into a Node `vm` context (with stubbed `window`), so it exercises the real `data.js`, `diagrams.js`, `prompt.js`, `skill.js` and `wizard.js`. CI runs it before every deploy; a failure blocks publishing.
 
 ## Architecture
 
-**Globals, not modules.** Scripts in `index.html` are plain `<script>` tags loaded in a fixed order, each an IIFE that attaches one namespace to `window`. Later files depend on earlier ones, so keep the order: `data.js` (`PF`) → `diagrams.js` (`PFDiagrams`) → `prompt.js` (`PFPrompt`) → `catalog.js` (`PFUI` shared helpers + `PFHome`) → `detail.js` → `compare.js` → `wizard.js` → `app.js` (router, boots everything). Data is a script rather than JSON fetched at runtime so the site works from `file://`; don't introduce `fetch` for it.
+**Globals, not modules.** Scripts in `index.html` are plain `<script>` tags loaded in a fixed order, each an IIFE that attaches one namespace to `window`. Later files depend on earlier ones, so keep the order: `data.js` (`PF`) → `diagrams.js` (`PFDiagrams`) → `prompt.js` (`PFPrompt`) → `skill.js` (`PFSkill`) → `catalog.js` (`PFUI` shared helpers + `PFHome`) → `detail.js` → `compare.js` → `wizard.js` → `app.js` (router, boots everything). Data is a script rather than JSON fetched at runtime so the site works from `file://`; don't introduce `fetch` for it.
 
 **`data.js` is the single source of truth.** Everything (catalog, detail pages, heatmap, radar, decision-tree links, wizard, prompts) is rendered from `PF.FRAMEWORKS`, `PF.CRITERIA`, `PF.WIZARD`, `PF.PROMPT_LABELS`. Non-obvious coupling:
 - `scores` uses the `s(...)` helper, so values are **positional** in the order of `CRITERIA`. Adding or reordering a criterion means updating every framework's `s(...)` call and any wizard option weights (`w`) that reference criterion ids.
 - Each example slide's `s` field is the index into that framework's `structure` (-1 = not tied to a stage); it drives the stage label in the deck player.
 - The AI prompt is not stored per framework; `prompt.js` `template()` assembles it from `tagline`, `summary`, `structure`, `rules` and `pitfalls`. Placeholders are `{{topic}} {{audience}} {{goal}} {{duration}} {{slideCount}} {{keyMessage}} {{context}}`.
 - The decision tree in `compare.js` (`TREE`) references framework ids directly; renaming an id breaks it.
+
+**Agent skill export** (`skill.js`): builds `<id>-presentation/SKILL.md` plus `references/example-outline.md` from the same framework data and zips them with a hand-rolled, uncompressed zip writer. It reuses `PFPrompt.stageList`, `SLIDE_FORMAT` and `CHECKS`. The skill follows the [Agent Skills spec](https://agentskills.io/specification) (folder name must equal `name`; description kept ≤200 chars for claude.ai). The import instructions shown in the builder live in `prompt.js`.
 
 **Wizard scoring** (`wizard.js` `score()`): each answer adds criterion weights; a framework's match is its weighted score normalized, plus a bonus when the goal is in `goals` (bigger if it's `goals[0]`) or the audience is in `audiences`. `validate.js` has persona cases asserting an expected framework lands in the top 3 — changing scores, weights or goals can break them, and they should be updated deliberately rather than loosened.
 
