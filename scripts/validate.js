@@ -6,7 +6,7 @@ const root = path.join(__dirname, "..");
 const ctx = { window: {}, console, TextEncoder };
 ctx.window.matchMedia = () => ({ matches: false });
 vm.createContext(ctx);
-for (const f of ["data.js", "diagrams.js"]) vm.runInContext(fs.readFileSync(path.join(root, "assets/js", f), "utf8"), ctx);
+for (const f of ["data.js", "examples.js", "diagrams.js", "slides.js"]) vm.runInContext(fs.readFileSync(path.join(root, "assets/js", f), "utf8"), ctx);
 // Minimal stubs so wizard/prompt modules can load headless.
 ctx.window.PFUI = { byId: id => ctx.window.PF.FRAMEWORKS.find(f => f.id === id) };
 vm.runInContext(fs.readFileSync(path.join(root, "assets/js/prompt.js"), "utf8"), ctx);
@@ -27,7 +27,18 @@ for (const fw of PF.FRAMEWORKS) {
     if (!Number.isInteger(v) || v < 1 || v > 5) errors.push(`${fw.id}: bad score ${c.id}=${v}`);
   }
   if (!fw.example.slides || fw.example.slides.length < 5) errors.push(`${fw.id}: example needs ≥5 slides`);
-  for (const s of fw.example.slides || []) for (const k of ["title", "content", "visual"]) if (!s[k]) errors.push(`${fw.id}: slide missing ${k}`);
+  for (const k of ["title", "company", "scenario", "brief"]) if (!fw.example[k]) errors.push(`${fw.id}: example missing ${k}`);
+  fw.example.slides.forEach((s, i) => {
+    const at = `${fw.id} slide ${i + 1}`;
+    for (const k of ["title", "points", "visual", "say"]) if (!s[k]) errors.push(`${at}: missing ${k}`);
+    if (!Number.isInteger(s.s) || s.s < -1 || s.s >= fw.structure.length) errors.push(`${at}: bad stage index ${s.s}`);
+    if (s.s === -1 && !s.label) errors.push(`${at}: needs a label when not tied to a stage`);
+    if (s.layout && !ctx.window.PFSlides.layouts.includes(s.layout)) errors.push(`${at}: unknown layout ${s.layout}`);
+    if (!s.v && s.layout !== "statement") errors.push(`${at}: missing visual data`);
+    try {
+      if (/undefined|NaN|\[object|\*\*/.test(ctx.window.PFSlides.slide(fw, i))) errors.push(`${at}: broken slide markup`);
+    } catch (e) { errors.push(`${at}: ${e.message}`); }
+  });
   const svg = ctx.window.PFDiagrams.render(fw);
   if (!svg.startsWith("<svg") || svg.includes("undefined") || svg.includes("NaN")) errors.push(`${fw.id}: diagram render problem`);
   const prompt = ctx.window.PFPrompt.buildPrompt(fw, { topic: "T", audience: "A", goal: "G", duration: "D", slideCount: "N", keyMessage: "K", context: "C" });

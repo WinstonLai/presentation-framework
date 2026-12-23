@@ -94,6 +94,8 @@
       "",
       ex.scenario,
       "",
+      ex.brief,
+      "",
       "This is an illustration. Its company, facts and numbers are not real data.",
       ""
     ].concat(ex.slides.map(function (s, i) {
@@ -102,10 +104,11 @@
         "## Slide " + (i + 1) + (st ? ", " + st.name : ""),
         "",
         "- **Title**: " + s.title,
-        "- **On-slide content**: " + s.content,
+      ].concat(s.points.length ? ["- **On-slide points**:"].concat(s.points.map(function (p) { return "  - " + p; })) : [], [
         "- **Visual**: " + s.visual,
+        "- **Speaker notes**: " + s.say,
         ""
-      ].join("\n");
+      ]).join("\n");
     })).join("\n");
   }
 
