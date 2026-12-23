@@ -4,26 +4,6 @@
   var PF = window.PF, D = window.PFDiagrams, esc = D.esc, UI = window.PFUI;
   var playTimer = null;
 
-  function visualIcon(v) {
-    var s = v.toLowerCase();
-    var map = [
-      [/qr/, "🔳"], [/phone|app /, "📱"], [/big|headline|line|question|text/, "🅰️"], [/quote/, "💬"], [/timeline|roadmap|gantt|calendar|countdown/, "🗓️"],
-      [/map/, "🗺️"], [/code|snippet/, "⌨️"], [/screenshot|mockup|ui|screen/, "🖥️"],
-      [/photo|image|portrait|headshot|collage|video/, "🖼️"], [/table|matrix|heatmap|grid/, "🔢"],
-      [/funnel|pareto|pie|chart|bar|graph|curve|scatter|waterfall|trend|gauge/, "📊"],
-      [/kpi|stat|number|metric/, "#️⃣"], [/checklist/, "☑️"], [/flow|step|pillar|diagram|icon|architecture|cad|thermal|cfd/, "🔷"]
-    ];
-    for (var i = 0; i < map.length; i++) if (map[i][0].test(s)) return map[i][1];
-    return "▭";
-  }
-
-  // Each example slide carries its stage index in `s` (-1 = not tied to one stage).
-  function slideStage(fw, slide) {
-    return typeof slide.s === "number" && slide.s >= 0 && slide.s < fw.structure.length ? slide.s : -1;
-  }
-  // Drop a short "Stage: " prefix from slide content, since the stage is shown as a label.
-  function stripPrefix(t) { return t.replace(/^[^:.]{1,25}:\s+/, ""); }
-
   function similar(fw) {
     return PF.FRAMEWORKS.filter(function (f) { return f.id !== fw.id; }).map(function (f) {
       var d = 0; PF.CRITERIA.forEach(function (c) { d += Math.pow(f.scores[c.id] - fw.scores[c.id], 2); });
@@ -51,7 +31,7 @@
           "<h1>" + esc(fw.name) + "</h1>" +
           '<p class="tagline">' + esc(fw.tagline) + "</p>" +
           "<p>" + esc(fw.summary) + "</p>" +
-          '<div class="hero-actions"><a class="btn btn-primary" href="#prompt-' + fw.id + '">Get the AI prompt ↓</a><a class="btn" href="#example-' + fw.id + '">See example outline</a></div>' +
+          '<div class="hero-actions"><a class="btn btn-primary" href="#prompt-' + fw.id + '">Get the AI prompt ↓</a><a class="btn" href="#example-' + fw.id + '">See worked example</a></div>' +
         "</div>" +
         '<div class="card diagram-card"><button class="btn btn-sm replay" type="button" aria-label="Replay diagram animation">↻ Replay</button><div class="dg-host" id="detailDiagram">' + D.render(fw) + "</div></div>" +
       "</div>" +
@@ -59,15 +39,18 @@
       '<div class="section"><div class="section-head"><div><div class="eyebrow">Structure</div><h2>The ' + fw.structure.length + " stages</h2></div></div>" +
         '<div class="stages anim-host">' + stagesHtml + "</div></div>" +
 
-      '<div class="section" id="example-' + fw.id + '"><div class="section-head"><div><div class="eyebrow">Example outline</div><h2>' + esc(fw.example.title) + '</h2><p class="muted">' + esc(fw.example.scenario) + "</p></div></div>" +
-        '<div class="deck"><div><div class="slide-frame" id="slideFrame" aria-live="polite"></div>' +
+      '<div class="section" id="example-' + fw.id + '"><div class="section-head"><div><div class="eyebrow">Worked example</div><h2>' + esc(fw.example.title) + '</h2><p class="muted">' + esc(fw.example.scenario) + "</p></div></div>" +
+        '<p class="case-brief"><b>The case.</b> ' + esc(fw.example.brief) + ' <span class="muted">The company and its figures are fictional.</span></p>' +
+        '<div class="deck"><div><div class="slide-wrap" id="slideFrame" aria-live="polite"></div>' +
           '<div class="deck-controls"><button class="btn btn-sm" data-d="prev" type="button" aria-label="Previous slide">←</button>' +
           '<button class="btn btn-sm btn-primary" data-d="play" type="button">▶ Play</button>' +
           '<button class="btn btn-sm" data-d="next" type="button" aria-label="Next slide">→</button>' +
-          '<div class="deck-progress"><i></i></div><span class="muted" id="deckCount"></span></div></div>' +
-          '<div class="thumbs" role="list">' + fw.example.slides.map(function (s, i) {
-            return '<button type="button" role="listitem" class="thumb-btn" data-i="' + i + '"><span class="n">' + (i + 1) + "</span><span>" + esc(s.title) + "</span></button>";
-          }).join("") + "</div></div></div>" +
+          '<div class="deck-progress"><i></i></div><span class="muted" id="deckCount"></span></div>' +
+          '<div class="deck-notes" id="deckNotes"></div></div>' +
+          '<div class="thumbs-wrap"><div class="thumbs">' + fw.example.slides.map(function (s, i) {
+            var st = fw.structure[s.s];
+            return '<button type="button" class="thumb-btn" data-i="' + i + '" style="--stage:' + (st ? "var(--s" + ((s.s % 6) + 1) + ")" : "var(--s1)") + '"><span class="n">' + (i + 1) + "</span><span><small>" + esc(st ? st.name : s.label || "") + "</small>" + esc(s.title) + "</span></button>";
+          }).join("") + "</div></div></div></div>" +
 
       '<div class="section"><div class="section-head"><div><div class="eyebrow">Evaluation</div><h2>When to use it</h2></div></div>' +
         '<div class="two-col">' +
@@ -102,15 +85,12 @@
     var thumbs = root.querySelectorAll(".thumb-btn"), playBtn = root.querySelector('[data-d="play"]');
     function show(i) {
       idx = (i + slides.length) % slides.length;
-      var s = slides[idx], st = slideStage(fw, s);
-      var stageColor = st >= 0 ? "var(--s" + ((st % 6) + 1) + ")" : "var(--muted)";
-      var content = stripPrefix(s.content);
+      var s = slides[idx], st = fw.structure[s.s];
       frame.classList.remove("animate"); void frame.offsetWidth; frame.classList.add("animate");
-      frame.innerHTML =
-        '<div class="sf-stage" style="color:' + stageColor + '">' + (st >= 0 ? esc(fw.structure[st].name) : "Slide " + (idx + 1)) + "</div>" +
-        '<div class="sf-title">' + esc(s.title) + "</div>" +
-        '<div class="sf-body"><div class="sf-content">' + esc(content) + '</div><div class="sf-visual"><div><span class="ico" aria-hidden="true">' + visualIcon(s.visual) + "</span>" + esc(s.visual) + "</div></div></div>" +
-        '<div class="sf-num">' + (idx + 1) + " / " + slides.length + "</div>";
+      frame.innerHTML = window.PFSlides.slide(fw, idx);
+      document.getElementById("deckNotes").innerHTML =
+        (st ? "<div><b>Why this slide</b><p>" + esc(st.name) + ": " + esc(st.purpose) + "</p></div>" : "") +
+        "<div><b>What the presenter says</b><p>" + esc(s.say) + "</p></div>";
       thumbs.forEach(function (t, k) { t.setAttribute("aria-current", k === idx ? "true" : "false"); });
       root.querySelector(".deck-progress i").style.width = ((idx + 1) / slides.length * 100) + "%";
       document.getElementById("deckCount").textContent = (idx + 1) + "/" + slides.length;
@@ -130,7 +110,7 @@
         if (!frame.isConnected) return stop();
         if (idx === slides.length - 1) return stop();
         show(idx + 1);
-      }, 2800);
+      }, 8000);
     });
     thumbs.forEach(function (t) { t.addEventListener("click", function () { stop(); show(+t.getAttribute("data-i")); }); });
     frame.tabIndex = 0;

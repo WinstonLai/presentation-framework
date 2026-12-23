@@ -1,5 +1,6 @@
 /* Presentation Frameworks: single source of truth.
- * To add a framework: append one object to FRAMEWORKS (see README for the field reference).
+ * To add a framework: append one object to FRAMEWORKS (see README for the field reference)
+ * and a worked example deck with the same id to examples.js, which fills in `example`.
  */
 (function () {
   "use strict";
@@ -61,20 +62,7 @@
       tips: ["Write every slide title as a full-sentence claim; reading the titles alone should tell the story.", "Check that arguments are MECE: no overlaps, no gaps.", "Put detailed data in the appendix and keep it ready for questions."],
       pitfalls: ["Burying the answer on slide 12.", "Arguments that overlap or are really the same point.", "Topic titles like \"Market\" instead of claims like \"The market is growing 18% a year\"."],
       rules: ["Slide 1 states the recommendation as a one-sentence headline.", "Group supporting arguments into 3–5 MECE pillars; one section per pillar.", "Every slide title is an action title (a complete-sentence claim), never a topic label.", "Within each pillar, order evidence from strongest to weakest.", "End with an explicit decision request and next steps; move detail to an appendix."],
-      scores: s(5, 4, 1, 3, 5, 5, 5, 4, 2, 4, 4, 4, 3),
-      example: {
-        title: "Recommend entering the Southeast Asian market",
-        scenario: "Strategy team presenting to the executive committee (15 min).",
-        slides: [
-          { s: 0, title: "We should enter Vietnam and Indonesia in Q3 to capture $40M by 2028", content: "Recommendation, investment ask ($6M), and expected return.", visual: "Big-number headline with three supporting icons" },
-          { s: 1, title: "Three reasons support entry now", content: "1) Demand is surging 2) We have a cost advantage 3) The competitive window is closing.", visual: "Three-pillar diagram" },
-          { s: 2, title: "Demand for our category is growing 22% a year in both markets", content: "Market sizing, growth drivers, customer survey results.", visual: "Bar chart of market size, 2022–2028" },
-          { s: 2, title: "Our cost-to-serve is 30% below local competitors", content: "Unit economics comparison, supply chain leverage.", visual: "Waterfall chart" },
-          { s: 2, title: "Two global rivals plan entry in 2027, so the window is 18 months", content: "Competitive intel, timing risk.", visual: "Timeline with competitor milestones" },
-          { s: 2, title: "Risks are manageable with a phased rollout", content: "Regulatory, FX, talent; mitigations for each.", visual: "Risk matrix (likelihood × impact)" },
-          { s: 3, title: "Decision needed today: approve $6M phase-1 budget", content: "Owners, milestones, next checkpoint.", visual: "Gantt-style roadmap" }
-        ]
-      }
+      scores: s(5, 4, 1, 3, 5, 5, 5, 4, 2, 4, 4, 4, 3)
     },
     {
       id: "scqa",
@@ -97,20 +85,7 @@
       tips: ["Keep the Situation short; it should prompt nods, not debate.", "Make the Complication concrete: numbers, deadlines, customer quotes.", "Frame the Question exactly as the decision-maker would ask it."],
       pitfalls: ["A Situation so long the audience disengages.", "A Complication that isn't really a problem.", "An Answer that doesn't address the Question asked."],
       rules: ["Open with a Situation slide containing only facts the audience already agrees with.", "Follow with 1–2 Complication slides that quantify what changed or what is at stake.", "State the key Question explicitly as a slide title or transition.", "Answer it directly, then support the answer with 2–4 evidence slides.", "Keep the S-C-Q part under 25% of the deck."],
-      scores: s(5, 4, 3, 3, 5, 4, 5, 4, 3, 4, 5, 3, 4),
-      example: {
-        title: "Fix customer churn in the SMB segment",
-        scenario: "Product lead briefing the leadership team (10 min).",
-        slides: [
-          { s: 0, title: "SMB customers have been our fastest-growing segment for three years", content: "Situation: 45% of new ARR, strong NPS.", visual: "Growth line chart" },
-          { s: 1, title: "But churn doubled to 4.1% a month since the pricing change", content: "Complication: cohort data, churn reasons.", visual: "Cohort retention curves with the inflection highlighted" },
-          { s: 1, title: "At this rate we lose $3.2M ARR by year end", content: "Complication: financial impact.", visual: "Projected ARR gap" },
-          { s: 2, title: "How do we stop the churn without reversing the price increase?", content: "The Question.", visual: "Single question on a clean slide" },
-          { s: 3, title: "Introduce a Starter tier and an onboarding concierge", content: "Answer with expected impact.", visual: "Before/after pricing table" },
-          { s: 3, title: "Pilots cut churn 40% in six weeks", content: "Evidence from A/B test.", visual: "A/B result bars" },
-          { s: 3, title: "Approve rollout to all SMB accounts in January", content: "Ask, timeline, owners.", visual: "Three-step roadmap" }
-        ]
-      }
+      scores: s(5, 4, 3, 3, 5, 4, 5, 4, 3, 4, 5, 3, 4)
     },
     {
       id: "bluf",
@@ -133,18 +108,7 @@
       tips: ["Test it: if the meeting ended after slide 1, would they know what to do?", "Use explicit labels like \"Decision needed\" or \"FYI only\".", "Quantify the bottom line where possible."],
       pitfalls: ["Starting with background \"to set the scene\".", "A vague bottom line (\"We have some concerns\").", "Too many slides after the bottom line."],
       rules: ["Slide 1 title: the bottom line (decision, request, or conclusion) in one sentence, with a label like DECISION NEEDED or FYI.", "Slide 2: the 2–3 key facts that justify it, as bullets with numbers.", "Use at most 2 background slides; cut anything not needed to act.", "Put all supporting detail in an appendix.", "Keep the main deck to 5 slides or fewer."],
-      scores: s(5, 3, 1, 2, 5, 3, 5, 4, 2, 3, 5, 2, 5),
-      example: {
-        title: "Delay the mobile app launch by two weeks",
-        scenario: "Engineering manager escalating to the VP (5 min).",
-        slides: [
-          { s: 0, title: "DECISION NEEDED: Move mobile launch from Mar 3 to Mar 17", content: "Reason in one line: critical payment bug on Android 14.", visual: "Bold headline, old vs new date" },
-          { s: 1, title: "Three facts behind the recommendation", content: "Bug affects 18% of Android users; fix ETA 8 days; app store review 4 days.", visual: "Three numbered stat callouts" },
-          { s: 2, title: "Impact of delaying is small; impact of shipping is high", content: "Delay costs ~$20K in campaign rescheduling; shipping risks a 1-star wave.", visual: "Side-by-side cost comparison" },
-          { s: 0, title: "What we need from you by Friday", content: "Approval and marketing alignment.", visual: "Checklist" },
-          { s: 3, title: "Appendix: bug details and test plan", content: "Technical root cause, QA matrix.", visual: "Table" }
-        ]
-      }
+      scores: s(5, 3, 1, 2, 5, 3, 5, 4, 2, 3, 5, 2, 5)
     },
     {
       id: "what-so-what",
@@ -166,19 +130,7 @@
       tips: ["For every chart, write its So What in the title.", "Spend more time on So What than What; that's where the value is.", "Make each Now What specific: owner, date, measurable outcome."],
       pitfalls: ["Stopping at What, which becomes a data dump.", "A So What that only restates the data.", "A Now What with no owner."],
       rules: ["Organise the deck in three labelled sections: What?, So What?, Now What?.", "What? slides present facts neutrally, with one clear chart each.", "So What? slides interpret those facts for the audience: impact, risk, opportunity.", "Now What? slides list actions with owner, deadline, and success metric.", "Each chart title should state its implication, not describe the chart."],
-      scores: s(4, 3, 2, 3, 5, 5, 4, 5, 3, 3, 5, 3, 5),
-      example: {
-        title: "Q2 user research findings on onboarding",
-        scenario: "UX researcher presenting to the product squad (15 min).",
-        slides: [
-          { s: 0, title: "What we did: 24 interviews and 1,200 survey responses", content: "Method, sample, timing.", visual: "Method icons with sample sizes" },
-          { s: 0, title: "What we found: 62% abandon at the data-import step", content: "Funnel and top quotes.", visual: "Funnel chart with the drop-off highlighted" },
-          { s: 0, title: "What we found: users expect templates, not a blank canvas", content: "Theme frequency and quotes.", visual: "Quote cards" },
-          { s: 1, title: "So what: import friction costs ~900 activations a month", content: "Revenue impact estimate.", visual: "Impact calculation" },
-          { s: 1, title: "So what: the template gap is also our top competitive weakness", content: "Competitor comparison.", visual: "Feature comparison grid" },
-          { s: 2, title: "Now what: three experiments for Q3", content: "Guided import, starter templates, progress checklist; owners and metrics.", visual: "Experiment cards with owner avatars" }
-        ]
-      }
+      scores: s(4, 3, 2, 3, 5, 5, 4, 5, 3, 3, 5, 3, 5)
     },
     {
       id: "options",
@@ -201,21 +153,7 @@
       tips: ["Agree on the criteria before revealing the options.", "Always include \"do nothing\" as a baseline.", "Be fair to the options you don't recommend; it builds trust."],
       pitfalls: ["Straw-man options that make the choice look rigged.", "Criteria chosen after the fact to favour one option.", "No weighting, so all criteria look equally important."],
       rules: ["Open with the decision to be made and the weighted criteria.", "Present 2–4 options, including do-nothing, one slide each, with pros and cons.", "Include a comparison matrix slide that scores every option against every criterion.", "Recommend one option and state the deciding factors.", "Close with risks, mitigations, and the decision request."],
-      scores: s(5, 4, 1, 3, 5, 5, 5, 5, 2, 4, 3, 4, 4),
-      example: {
-        title: "Choose a data warehouse platform",
-        scenario: "Data platform lead presenting to the CTO and finance (20 min).",
-        slides: [
-          { s: 0, title: "We must choose a warehouse by June to meet the analytics roadmap", content: "Context and deadline.", visual: "Timeline" },
-          { s: 0, title: "Five criteria, weighted by stakeholder input", content: "Cost 30%, performance 25%, ecosystem 20%, governance 15%, migration effort 10%.", visual: "Weighted criteria bar" },
-          { s: 1, title: "Option A: stay on the on-prem cluster", content: "Pros, cons, cost.", visual: "Option card" },
-          { s: 1, title: "Option B: Cloud warehouse X", content: "Pros, cons, cost.", visual: "Option card" },
-          { s: 1, title: "Option C: Lakehouse platform Y", content: "Pros, cons, cost.", visual: "Option card" },
-          { s: 2, title: "Option C scores highest on four of five criteria", content: "Weighted scoring.", visual: "Heatmap comparison matrix" },
-          { s: 3, title: "Recommendation: Option C, with a 3-month phased migration", content: "Rationale, risks, mitigations.", visual: "Roadmap with risk callouts" },
-          { s: 3, title: "Decision needed: approve PoC budget of $80K", content: "Next steps.", visual: "Checklist" }
-        ]
-      }
+      scores: s(5, 4, 1, 3, 5, 5, 5, 5, 2, 4, 3, 4, 4)
     },
 
     /* ───────────── Persuasion & sales ───────────── */
@@ -241,20 +179,7 @@
       tips: ["Make the Need personal to this audience, not abstract.", "Use both positive and negative visualization for contrast.", "Make the Action concrete and doable today."],
       pitfalls: ["A weak hook that opens with an agenda.", "Rushing the Need, so the solution feels unnecessary.", "A vague call to action (\"think about it\")."],
       rules: ["Slide 1 is a hook: a striking statistic, short story, or provocative question. No agenda slide.", "Need slides make the problem tangible for this specific audience, with evidence.", "Satisfaction slides present the solution and show how it resolves each aspect of the need.", "Visualization slides contrast the future with the solution against the future without it.", "Final slide is a single, specific call to action."],
-      scores: s(3, 5, 4, 2, 4, 2, 3, 2, 5, 4, 4, 4, 4),
-      example: {
-        title: "Adopt a four-day work week pilot",
-        scenario: "HR director at a company all-hands (15 min).",
-        slides: [
-          { s: 0, title: "Last year, 1 in 3 of us considered quitting", content: "Attention: internal survey stat.", visual: "Large number over a team photo" },
-          { s: 1, title: "Burnout is costing us talent and money", content: "Need: attrition rate, replacement cost $1.2M.", visual: "Rising attrition chart" },
-          { s: 1, title: "And it's getting worse in our most critical teams", content: "Need: engineering and support data.", visual: "Team heatmap" },
-          { s: 2, title: "A 32-hour week, with no pay cut, for 6 months", content: "Satisfaction: how the pilot works.", visual: "Weekly calendar comparison" },
-          { s: 2, title: "Companies that tried it kept productivity and cut sick days 65%", content: "Satisfaction: external evidence.", visual: "Case-study logos with stats" },
-          { s: 3, title: "Imagine next summer: full teams, fresh energy", content: "Visualization: positive and negative futures.", visual: "Split image: thriving vs depleted" },
-          { s: 4, title: "Sign up your team for the pilot by Oct 15", content: "Action: link and QR code.", visual: "QR code and deadline" }
-        ]
-      }
+      scores: s(3, 5, 4, 2, 4, 2, 3, 2, 5, 4, 4, 4, 4)
     },
     {
       id: "pas",
@@ -276,19 +201,7 @@
       tips: ["Use the customer's own words for the problem.", "Agitate with real stories or data, not exaggeration.", "Show proof (testimonials, metrics) in the Solve section."],
       pitfalls: ["Over-agitating until it feels manipulative.", "A solution that doesn't map to the agitated pains.", "No proof."],
       rules: ["Slide 1 names one specific problem in the audience's language.", "Agitate slides quantify consequences and include a relatable story or quote.", "Solve slides map each pain to a feature or benefit of the solution.", "Include at least one proof slide (testimonial, metric, case study).", "End with a clear next step and low-friction offer."],
-      scores: s(3, 5, 4, 1, 3, 2, 3, 2, 4, 4, 5, 2, 5),
-      example: {
-        title: "Launch of an automated expense tool",
-        scenario: "Sales webinar for finance managers (10 min).",
-        slides: [
-          { s: 0, title: "Month-end close still takes your team 9 days", content: "Problem: industry benchmark.", visual: "Calendar with 9 days crossed out" },
-          { s: 1, title: "That's 300 hours a quarter chasing receipts", content: "Agitate: time and cost math.", visual: "Stacked hours chart" },
-          { s: 1, title: "\"I spend my weekends reconciling spreadsheets\"", content: "Agitate: customer quote, error risk, audit exposure.", visual: "Quote with photo" },
-          { s: 2, title: "Meet AutoExpense: receipts matched in seconds", content: "Solve: how it works in 3 steps.", visual: "3-step product flow" },
-          { s: 2, title: "Customers close in 3 days, not 9", content: "Solve: proof from case studies.", visual: "Before/after bar chart" },
-          { s: 2, title: "Start a free 30-day trial today", content: "Offer and next step.", visual: "CTA button mockup" }
-        ]
-      }
+      scores: s(3, 5, 4, 1, 3, 2, 3, 2, 4, 4, 5, 2, 5)
     },
     {
       id: "aida",
@@ -311,19 +224,7 @@
       tips: ["Lead Desire with benefits, not features.", "Add urgency or scarcity to Action, honestly.", "Use social proof to bridge Interest and Desire."],
       pitfalls: ["A clickbait attention grab that doesn't connect to the topic.", "A feature list instead of desire.", "Several competing calls to action."],
       rules: ["Slide 1: a bold attention hook (surprising stat, image, or question).", "Interest slides: 1–3 insights that are relevant and new to the audience.", "Desire slides: benefits over features, social proof, and an emotional payoff.", "End with exactly one call to action that has a deadline or incentive."],
-      scores: s(2, 5, 4, 2, 3, 2, 2, 2, 5, 4, 5, 2, 5),
-      example: {
-        title: "Sponsor talk: AI-powered support chatbot",
-        scenario: "Conference vendor session (8 min).",
-        slides: [
-          { s: 0, title: "Your customers wait 11 hours for a reply. Your competitors answer in 11 seconds.", content: "Attention.", visual: "Two clocks side by side" },
-          { s: 1, title: "68% of customers switch brands after one slow support experience", content: "Interest: research data.", visual: "Pie chart" },
-          { s: 1, title: "Most tickets are the same 20 questions", content: "Interest: insight from 10M tickets.", visual: "Pareto chart" },
-          { s: 2, title: "Resolve 70% of tickets instantly, 24/7", content: "Desire: benefits.", visual: "Product screenshot" },
-          { s: 2, title: "Acme cut support costs 45% in 3 months", content: "Desire: case study.", visual: "Logo and metrics" },
-          { s: 3, title: "Book a demo at booth 42 for 3 months free", content: "Action.", visual: "QR code" }
-        ]
-      }
+      scores: s(2, 5, 4, 2, 3, 2, 2, 2, 5, 4, 5, 2, 5)
     },
     {
       id: "bab",
@@ -345,18 +246,7 @@
       tips: ["Make Before and After visually contrasting, side by side if possible.", "The After should be concrete: numbers, a day in the life.", "Keep the Bridge simple: 3 steps is ideal."],
       pitfalls: ["An After that is vague (\"better efficiency\").", "A Bridge that's too complex to believe.", "A Before that insults the audience's current choices."],
       rules: ["Open with Before: describe the audience's current situation and pain with specifics.", "Show After: a concrete, measurable picture of the improved state.", "Present the Bridge: your solution as 3 clear steps from Before to After.", "Use visually contrasting before/after slides, side by side where possible.", "Close with the first step across the bridge."],
-      scores: s(3, 5, 4, 2, 4, 2, 3, 2, 4, 4, 5, 2, 5),
-      example: {
-        title: "Migrating the team to a shared design system",
-        scenario: "Design lead pitching to product and engineering (10 min).",
-        slides: [
-          { s: 0, title: "Today: 14 button styles, 3 date pickers, and endless redlines", content: "Before: screenshots of inconsistency.", visual: "Collage of mismatched UI" },
-          { s: 0, title: "Every feature costs ~2 extra days of UI rework", content: "Before: cost.", visual: "Time breakdown bar" },
-          { s: 1, title: "Imagine: ship a new screen in hours, consistent by default", content: "After: concrete future.", visual: "Clean, unified UI mockup" },
-          { s: 2, title: "Three steps to get there", content: "Bridge: audit, build core library, migrate top 10 screens.", visual: "Three-step bridge diagram" },
-          { s: 2, title: "Start with the audit next sprint", content: "First step and owners.", visual: "Checklist" }
-        ]
-      }
+      scores: s(3, 5, 4, 2, 4, 2, 3, 2, 4, 4, 5, 2, 5)
     },
     {
       id: "psb",
@@ -378,19 +268,7 @@
       tips: ["Quantify benefits in the audience's own metrics.", "Address \"how\" enough to be credible, not exhaustive.", "Mention costs and risks openly in Benefit."],
       pitfalls: ["A solution in search of a problem.", "Benefits that are features in disguise.", "Ignoring cost."],
       rules: ["Open with a clear, evidence-backed problem statement.", "Describe the solution and how it works in plain language, using at most 3 slides.", "Translate the solution into measurable benefits in the audience's own KPIs.", "Acknowledge cost and risk, then close with the ask."],
-      scores: s(4, 4, 2, 2, 5, 3, 4, 4, 4, 4, 5, 3, 5),
-      example: {
-        title: "Proposal: self-service analytics portal",
-        scenario: "BI team proposal to department heads (12 min).",
-        slides: [
-          { s: 0, title: "Data requests wait 6 days on average", content: "Problem: request backlog data.", visual: "Backlog trend chart" },
-          { s: 0, title: "70% are repeat questions about the same 5 metrics", content: "Problem: root cause.", visual: "Request category breakdown" },
-          { s: 1, title: "A self-service portal with certified dashboards", content: "Solution overview.", visual: "Portal mockup" },
-          { s: 1, title: "How it works: certified data, guided filters, scheduled reports", content: "Solution detail.", visual: "Architecture sketch" },
-          { s: 2, title: "Answers in minutes, 40% fewer tickets, analysts freed for deep work", content: "Benefits with numbers.", visual: "Three KPI tiles" },
-          { s: 2, title: "Cost: 2 analysts × 1 quarter. Approve to start in Q2.", content: "Cost and ask.", visual: "Cost vs savings bar" }
-        ]
-      }
+      scores: s(4, 4, 2, 2, 5, 3, 4, 4, 4, 4, 5, 3, 5)
     },
 
     /* ───────────── Storytelling & vision ───────────── */
@@ -417,20 +295,7 @@
       tips: ["Never make your company the hero.", "Name the villain, whether a frustration or an outdated way of working.", "Use a real customer story as the spine."],
       pitfalls: ["Making yourself the hero.", "Too many characters or sub-plots.", "Skipping the stakes, which leaves no tension."],
       rules: ["Cast the audience or a representative customer as the hero; the presenter or company is the guide.", "Introduce the hero's goal, then the problem/villain at external, internal, and philosophical levels.", "Show the guide's empathy (\"we understand\") and authority (proof, credentials).", "Present a simple 3-step plan.", "Include a clear call to action, and contrast the failure and success outcomes.", "Use a narrative visual (story arc) and real human images or quotes."],
-      scores: s(2, 5, 5, 3, 2, 2, 2, 2, 5, 3, 3, 5, 3),
-      example: {
-        title: "Brand keynote for a personal finance app",
-        scenario: "Product keynote at a user conference (20 min).",
-        slides: [
-          { s: 0, title: "Meet Maya: 29, ambitious, wants to buy her first home", content: "The hero and her goal.", visual: "Portrait with goal caption" },
-          { s: 1, title: "But money feels confusing, and every app makes her feel behind", content: "Problem at three levels: external, internal, philosophical.", visual: "Three-layer problem graphic" },
-          { s: 2, title: "We've been there too, and we've helped 2M people like Maya", content: "Guide: empathy and authority.", visual: "Founder photo and stats" },
-          { s: 3, title: "The plan: connect, automate, grow", content: "Simple 3-step plan.", visual: "Three-step icons" },
-          { s: 4, title: "Start your plan today in 5 minutes", content: "Call to action.", visual: "App screen with CTA" },
-          { s: 5, title: "Without a plan: another year renting. With one: keys in hand.", content: "Failure vs success stakes.", visual: "Split image" },
-          { s: 5, title: "Maya bought her home 18 months later", content: "Resolution and success.", visual: "Photo of keys" }
-        ]
-      }
+      scores: s(2, 5, 5, 3, 2, 2, 2, 2, 5, 3, 3, 5, 3)
     },
     {
       id: "sparkline",
@@ -454,21 +319,7 @@
       tips: ["Plot your talk on paper first; the line should zigzag.", "Include at least one memorable \"S.T.A.R. moment\" (Something They'll Always Remember).", "End on new bliss, not on Q&A logistics."],
       pitfalls: ["Staying in \"what is\" too long.", "Contrasts that are abstract instead of concrete.", "Ending on a flat summary."],
       rules: ["Open with What Is: the current reality the audience recognises.", "Introduce a Call to Adventure: the first glimpse of What Could Be.", "Structure the middle as alternating pairs of What Is and What Could Be slides, each pair sharper than the last.", "Include one dramatic S.T.A.R. moment (Something They'll Always Remember).", "End with a call to action followed by a vivid New Bliss closing slide."],
-      scores: s(2, 5, 5, 2, 2, 2, 3, 1, 5, 4, 2, 5, 2),
-      example: {
-        title: "Company vision: AI for every frontline worker",
-        scenario: "CEO at the annual kickoff (25 min).",
-        slides: [
-          { s: 0, title: "Today, our field technicians carry 400-page manuals", content: "What is.", visual: "Photo of a worn manual" },
-          { s: 1, title: "What if every answer was one question away?", content: "Call to adventure.", visual: "Technician talking to a phone" },
-          { s: 2, title: "Today: 3 hours to diagnose a fault", content: "What is.", visual: "Clock graphic" },
-          { s: 2, title: "Could be: 10 minutes, guided step by step", content: "What could be.", visual: "Product demo still" },
-          { s: 2, title: "Today: expertise retires with our veterans", content: "What is.", visual: "Retirement statistic" },
-          { s: 2, title: "Could be: their knowledge, available to everyone, forever", content: "What could be. The S.T.A.R. moment: a veteran's recorded tip played live.", visual: "Video clip" },
-          { s: 3, title: "Join the pilot teams: 50 volunteers by March", content: "Call to action.", visual: "Sign-up QR code" },
-          { s: 4, title: "A world where no technician works alone", content: "New bliss.", visual: "Inspiring full-bleed photo" }
-        ]
-      }
+      scores: s(2, 5, 5, 2, 2, 2, 3, 1, 5, 4, 2, 5, 2)
     },
     {
       id: "golden-circle",
@@ -490,19 +341,7 @@
       tips: ["The Why is a belief, not \"to make money\".", "Make the How distinctive: what do you do that others don't?", "Keep the What concrete and short."],
       pitfalls: ["A generic Why (\"we value quality\").", "Jumping straight to features.", "A Why disconnected from the What."],
       rules: ["Start with Why: the purpose or belief, in one bold statement, with a story that shows it.", "Then How: 2–3 distinctive principles or methods that set you apart.", "Then What: the concrete product or proposal, with proof.", "Keep the Why → How → What order strictly; no feature slides before the Why.", "Close by tying What back to Why."],
-      scores: s(2, 4, 5, 3, 3, 1, 3, 2, 5, 4, 4, 3, 4),
-      example: {
-        title: "Recruiting talk for a climate-tech startup",
-        scenario: "Founder at a university career fair (10 min).",
-        slides: [
-          { s: 0, title: "We believe clean energy should be cheaper than dirty energy, everywhere", content: "Why: belief statement.", visual: "Full-bleed solar field" },
-          { s: 0, title: "Why it matters: the grid is the world's largest machine, and it's breaking", content: "Why: story of a blackout.", visual: "Night map of an outage" },
-          { s: 1, title: "How: software-first, open standards, utility partnerships", content: "How: three principles.", visual: "Three-principle icons" },
-          { s: 2, title: "What: a platform that balances the grid in real time", content: "What: product.", visual: "Dashboard screenshot" },
-          { s: 2, title: "Already running in 4 countries, saving 2 GWh a month", content: "What: proof.", visual: "World map with pins" },
-          { s: 0, title: "Help us make clean energy the cheapest energy", content: "Back to Why and the call to join.", visual: "Team photo with careers URL" }
-        ]
-      }
+      scores: s(2, 4, 5, 3, 3, 1, 3, 2, 5, 4, 4, 3, 4)
     },
 
     /* ───────────── Teaching & informing ───────────── */
@@ -526,20 +365,7 @@
       tips: ["Use the same three labels and icons in preview, body, and recap.", "Give each point a concrete example.", "End with the one thing to remember if they forget everything else."],
       pitfalls: ["Forcing content into three points when it's really five.", "A recap that introduces new material.", "Inconsistent wording across preview and recap."],
       rules: ["Slide 2 previews exactly three key points, each with a short label and icon.", "Body: one section per point (2–4 slides), each with explanation, example, and evidence.", "Reuse the same labels and icons throughout as signposts.", "Final section recaps the three points and states one memorable takeaway.", "Add a progress tracker showing which of the three points is current."],
-      scores: s(2, 2, 2, 5, 4, 3, 3, 4, 5, 2, 4, 5, 5),
-      example: {
-        title: "Security awareness training: phishing",
-        scenario: "IT security training for all staff (20 min).",
-        slides: [
-          { s: 0, title: "One click cost a company like ours $4.5M last year", content: "Hook.", visual: "News headline" },
-          { s: 0, title: "Today: Spot it, Stop it, Report it", content: "Preview of the three points.", visual: "Three icons" },
-          { s: 1, title: "1. Spot it: the 5 red flags of a phishing email", content: "Explanation with a real example.", visual: "Annotated email screenshot" },
-          { s: 1, title: "2. Stop it: don't click, verify via a second channel", content: "What to do instead.", visual: "Decision flowchart" },
-          { s: 1, title: "3. Report it: one button, 10 seconds", content: "How to report.", visual: "Outlook button screenshot" },
-          { s: 2, title: "Recap: Spot it, Stop it, Report it", content: "Repeat the three points.", visual: "Same three icons" },
-          { s: 2, title: "If in doubt, report it", content: "The one takeaway.", visual: "Big single line" }
-        ]
-      }
+      scores: s(2, 2, 2, 5, 4, 3, 3, 4, 5, 2, 4, 5, 5)
     },
     {
       id: "4mat",
@@ -562,21 +388,7 @@
       tips: ["Spend real time on Why; it decides whether people listen to the rest.", "Make How interactive: demo, exercise, or worked example.", "Use What If to address the \"but in my situation…\" questions."],
       pitfalls: ["Skipping Why and diving straight into the theory.", "A How that is just more What.", "No time left for What If."],
       rules: ["Section 1, Why?: relevance to the learners, with a relatable problem.", "Section 2, What?: core concepts with clear definitions and one diagram.", "Section 3, How?: step-by-step instructions, a demo, or a worked example; include a practice exercise slide.", "Section 4, What if?: applications, edge cases, FAQs, and next steps.", "Label each section clearly and use a cycle diagram as a progress indicator."],
-      scores: s(1, 2, 3, 5, 4, 3, 2, 5, 4, 1, 2, 5, 4),
-      example: {
-        title: "Workshop: getting started with feature flags",
-        scenario: "Platform team enablement for developers (45 min).",
-        slides: [
-          { s: 0, title: "Why: last quarter's 3 rollbacks took 14 hours combined", content: "Why: pain and motivation.", visual: "Incident timeline" },
-          { s: 1, title: "What: a feature flag decouples deploy from release", content: "Concept definition.", visual: "Deploy vs release diagram" },
-          { s: 1, title: "What: flag types: release, experiment, ops, permission", content: "Taxonomy.", visual: "Four-quadrant grid" },
-          { s: 2, title: "How: create a flag in 3 lines of code", content: "Code walkthrough.", visual: "Code snippet" },
-          { s: 2, title: "How: roll out to 5% → 50% → 100%", content: "Live demo.", visual: "Rollout slider screenshot" },
-          { s: 2, title: "Exercise: flag your own feature in the sandbox (10 min)", content: "Hands-on practice.", visual: "Instructions with timer" },
-          { s: 3, title: "What if: flag debt, testing, and kill switches", content: "Edge cases and best practices.", visual: "FAQ cards" },
-          { s: 3, title: "Next steps: docs, office hours, Slack channel", content: "Resources.", visual: "Links" }
-        ]
-      }
+      scores: s(1, 2, 3, 5, 4, 3, 2, 5, 4, 1, 2, 5, 4)
     },
     {
       id: "assertion-evidence",
@@ -598,20 +410,7 @@
       tips: ["Read only the headlines in sequence; they should tell the whole story.", "Annotate charts to point at the evidence.", "Put the detail in speaker notes or handouts, not on the slide."],
       pitfalls: ["Falling back to bullets under the headline.", "Headlines that are topics, not claims.", "Visuals that decorate rather than prove."],
       rules: ["Every slide title is a complete-sentence assertion of at most 2 lines.", "Every slide body is visual evidence (chart, diagram, photo, equation), with no bullet lists.", "Annotate visuals with arrows or highlights that point to the evidence for the assertion.", "Read in order, the headlines form a coherent argument; open with a summary assertion and close with a conclusion assertion.", "Put detailed explanations in speaker notes."],
-      scores: s(3, 3, 1, 5, 5, 5, 4, 5, 3, 3, 3, 5, 3),
-      example: {
-        title: "Design review: battery thermal management",
-        scenario: "Engineering design review (30 min).",
-        slides: [
-          { s: -1, title: "A liquid-cooled plate keeps cells below 40 °C at 3C discharge", content: "Summary assertion.", visual: "Thermal map of the pack" },
-          { s: -1, title: "Air cooling lets hot spots exceed 55 °C at peak load", content: "Baseline problem.", visual: "Annotated temperature chart" },
-          { s: -1, title: "Serpentine channels distribute coolant evenly across all 96 cells", content: "Design.", visual: "CAD cross-section" },
-          { s: -1, title: "Simulated max temperature drops 17 °C versus air cooling", content: "Evidence.", visual: "CFD comparison" },
-          { s: -1, title: "Bench tests confirm simulation within 2 °C", content: "Validation.", visual: "Sim vs test scatter plot" },
-          { s: -1, title: "Added mass of 1.8 kg is within the vehicle budget", content: "Trade-off.", visual: "Mass budget bar" },
-          { s: -1, title: "We recommend proceeding to prototype build", content: "Conclusion assertion.", visual: "Timeline" }
-        ]
-      }
+      scores: s(3, 3, 1, 5, 5, 5, 4, 5, 3, 3, 3, 5, 3)
     },
 
     /* ───────────── Reporting & updates ───────────── */
@@ -635,19 +434,7 @@
       tips: ["Keep Past short; the audience cares most about Present and Future.", "Be honest about misses in Present.", "Tie Future priorities to lessons from Present."],
       pitfalls: ["Spending half the talk on history.", "Only reporting wins.", "A Future with no asks or owners."],
       rules: ["Past (≤20% of slides): original goals and key milestones on a timeline.", "Present: current status against goals, including wins, misses, and lessons learned, with metrics.", "Future: priorities for the next period, linked to lessons, with owners and asks.", "Use a consistent timeline visual as the section divider.", "End with explicit asks or decisions needed."],
-      scores: s(3, 2, 3, 4, 4, 3, 4, 3, 4, 4, 4, 4, 5),
-      example: {
-        title: "Q3 business review: customer success team",
-        scenario: "CS director presenting to the leadership team (20 min).",
-        slides: [
-          { s: 0, title: "In Q1 we set out to cut churn to 2% and launch health scores", content: "Past: goals.", visual: "Timeline with milestones" },
-          { s: 1, title: "Churn now 2.4%, down from 3.1%: progress, not yet at goal", content: "Present: status.", visual: "Churn trend vs target" },
-          { s: 1, title: "Health scores live for 80% of accounts", content: "Present: win.", visual: "Adoption gauge" },
-          { s: 1, title: "Enterprise renewals slipped: lessons learned", content: "Present: misses and lessons.", visual: "Lessons cards" },
-          { s: 2, title: "Q4 priorities: executive sponsors, renewal playbook, health score v2", content: "Future: plan.", visual: "Roadmap" },
-          { s: 2, title: "We need 2 more CSMs to reach 2% by Q1", content: "Future: ask.", visual: "Headcount vs coverage chart" }
-        ]
-      }
+      scores: s(3, 2, 3, 4, 4, 3, 4, 3, 4, 4, 4, 4, 5)
     },
     {
       id: "star",
@@ -670,19 +457,7 @@
       tips: ["Quantify the Result: percentages, money, time.", "In Action, highlight decisions and trade-offs, not just tasks.", "Add a \"what we learned\" slide to the Result."],
       pitfalls: ["A Situation and Task that drag on.", "Vague actions (\"we worked hard\").", "Unquantified results."],
       rules: ["Situation slide: context in 2–3 facts.", "Task slide: the specific challenge or goal with its success criteria.", "Action slides (2–3): key decisions, approach, and rationale; use a process visual.", "Result slides: quantified outcomes compared with the goal, plus lessons learned.", "Optionally end with how this applies to the audience's situation."],
-      scores: s(3, 4, 3, 3, 4, 3, 4, 3, 4, 4, 5, 3, 5),
-      example: {
-        title: "Case study: cutting checkout latency for a retail client",
-        scenario: "Consultancy pitch to a prospective client (10 min).",
-        slides: [
-          { s: 0, title: "Situation: a top-20 retailer losing sales on slow mobile checkout", content: "Context.", visual: "Client logo and stats" },
-          { s: 1, title: "Task: halve checkout latency before Black Friday (10 weeks)", content: "Challenge and success criteria.", visual: "Countdown graphic" },
-          { s: 2, title: "Action: profiled 40 services, found 3 accounting for 70% of delay", content: "Diagnosis.", visual: "Flame graph" },
-          { s: 2, title: "Action: edge caching, async fraud check, payment API batching", content: "Key changes and trade-offs.", visual: "Before/after architecture" },
-          { s: 3, title: "Result: latency down 62%, conversion up 9%, +$14M in holiday revenue", content: "Quantified outcomes.", visual: "Three KPI tiles" },
-          { s: 3, title: "Lessons and how we'd apply them to your platform", content: "Transfer to the prospect.", visual: "Checklist" }
-        ]
-      }
+      scores: s(3, 4, 3, 3, 4, 3, 4, 3, 4, 4, 5, 3, 5)
     },
 
     /* ───────────── Pitching ───────────── */
@@ -713,23 +488,7 @@
       tips: ["Lead with your strongest slide; if traction is great, move it up.", "One idea per slide, big numbers, minimal text.", "Know your numbers cold: CAC, LTV, burn, runway."],
       pitfalls: ["Inflated top-down market sizing.", "\"We have no competitors\".", "An ask without milestones."],
       rules: ["Follow this order: Title, Problem, Solution, Why Now, Market Size, Product, Traction, Business Model, Competition, Team, Ask (10–12 slides).", "One idea per slide with a big number or visual; at most 30 words per slide.", "Market sizing uses bottom-up TAM/SAM/SOM.", "Competition is shown as a 2×2 positioning chart or feature table.", "The Ask slide states the amount, use of funds (pie), and milestones it unlocks."],
-      scores: s(4, 5, 3, 3, 4, 1, 4, 2, 2, 5, 5, 2, 4),
-      example: {
-        title: "Seed pitch: AI scheduling for clinics",
-        scenario: "Founder pitching seed investors (10 min).",
-        slides: [
-          { s: -1, title: "ClinicFlow: no more empty appointment slots", content: "Title and one-liner.", visual: "Logo and tagline" },
-          { s: 0, title: "Clinics lose 18% of revenue to no-shows", content: "Problem.", visual: "Big stat" },
-          { s: 1, title: "AI predicts no-shows and auto-fills slots from waitlists", content: "Solution.", visual: "Before/after calendar" },
-          { s: 2, title: "Why now: EHR APIs opened up in 2024", content: "Why now.", visual: "Regulatory timeline" },
-          { s: 3, title: "$4.2B serviceable market across 230K US clinics", content: "Market.", visual: "TAM/SAM/SOM circles" },
-          { s: 5, title: "$38K MRR, growing 22% month over month", content: "Traction.", visual: "Hockey-stick chart" },
-          { s: 6, title: "SaaS at $299 per clinic per month; LTV/CAC = 6×", content: "Business model.", visual: "Unit economics table" },
-          { s: 7, title: "The only player combining prediction and auto-fill", content: "Competition.", visual: "2×2 positioning chart" },
-          { s: 8, title: "Ex-Epic engineers and a practising physician", content: "Team.", visual: "Headshots" },
-          { s: 9, title: "Raising $3M to reach $2M ARR in 18 months", content: "Ask.", visual: "Use-of-funds pie with milestones" }
-        ]
-      }
+      scores: s(4, 5, 3, 3, 4, 1, 4, 2, 2, 5, 5, 2, 4)
     }
   ];
 

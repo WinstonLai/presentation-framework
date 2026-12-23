@@ -28,15 +28,17 @@ python3 -m http.server 8000
 node scripts/validate.js
 ```
 
-This checks that every framework has all the required fields, valid scores, at least 5 example slides, a diagram that renders, a prompt with no leftover placeholders and a spec-compliant agent skill. It also checks that sample personas get sensible top-3 results from the picker. CI runs it before every deploy.
+This checks that every framework has all the required fields, valid scores, at least 5 example slides that render, a diagram that renders, a prompt with no leftover placeholders and a spec-compliant agent skill. It also checks that sample personas get sensible top-3 results from the picker. CI runs it before every deploy.
 
 ## Project layout
 
 ```
 index.html               single-page app shell
 assets/css/styles.css    design tokens (light/dark), layout, animations
-assets/js/data.js        frameworks, criteria, wizard questions (single source of truth)
+assets/js/data.js        frameworks, criteria, wizard questions (framework facts)
+assets/js/examples.js    worked example deck for each framework
 assets/js/diagrams.js    inline-SVG diagram generators
+assets/js/slides.js      example slide renderer (charts, tables, mockups, illustrations)
 assets/js/catalog.js     shared UI helpers, hero, catalog + filters
 assets/js/detail.js      framework detail page + deck player
 assets/js/compare.js     decision tree, heatmap, radar
@@ -62,7 +64,17 @@ Append one object to `FRAMEWORKS` in `assets/js/data.js`:
 | `bestFor`, `avoidWhen`, `tips[]`, `pitfalls[]` | Guidance (pitfalls also go into the prompt) |
 | `rules[]` | Instructions for the AI agent, inserted into the prompt |
 | `scores` | `s(...)`: 13 values from 1 to 5, in the order of `CRITERIA` |
-| `example` | `{title, scenario, slides: [{s, title, content, visual}]}`, where `s` is the stage index (-1 for none) |
+
+Then add a worked example deck under the same id in `assets/js/examples.js`: `{title, company, scenario, brief, slides[]}`. Each slide has:
+
+| Field | Purpose |
+|---|---|
+| `s` | Stage index into `structure`, or -1 with a `label` |
+| `title`, `points[]` | On-slide text. Points allow `**bold**` |
+| `v` | The visual as data, such as `{type: "bars", items: [["2025", 18.9], ["2026", 21.7, "hi"]]}`. `slides.js` lists the types and their fields |
+| `visual` | The same visual in words, for the agent skill and screen readers |
+| `say` | What the presenter says |
+| `layout`, `source` | Optional. Layout is `split` (default), `wide`, `photo` or `statement` |
 
 Then run `node scripts/validate.js`.
 

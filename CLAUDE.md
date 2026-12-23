@@ -13,17 +13,19 @@ python3 -m http.server 8000      # serve locally → http://localhost:8000
 node scripts/validate.js         # the only test suite: data integrity + wizard ranking checks
 ```
 
-`validate.js` loads the browser scripts into a Node `vm` context (with stubbed `window`), so it exercises the real `data.js`, `diagrams.js`, `prompt.js`, `skill.js` and `wizard.js`. CI runs it before every deploy; a failure blocks publishing.
+`validate.js` loads the browser scripts into a Node `vm` context (with stubbed `window`), so it exercises the real `data.js`, `examples.js`, `diagrams.js`, `slides.js`, `prompt.js`, `skill.js` and `wizard.js`. CI runs it before every deploy; a failure blocks publishing.
 
 ## Architecture
 
-**Globals, not modules.** Scripts in `index.html` are plain `<script>` tags loaded in a fixed order, each an IIFE that attaches one namespace to `window`. Later files depend on earlier ones, so keep the order: `data.js` (`PF`) → `diagrams.js` (`PFDiagrams`) → `prompt.js` (`PFPrompt`) → `skill.js` (`PFSkill`) → `catalog.js` (`PFUI` shared helpers + `PFHome`) → `detail.js` → `compare.js` → `wizard.js` → `app.js` (router, boots everything). Data is a script rather than JSON fetched at runtime so the site works from `file://`; don't introduce `fetch` for it.
+**Globals, not modules.** Scripts in `index.html` are plain `<script>` tags loaded in a fixed order, each an IIFE that attaches one namespace to `window`. Later files depend on earlier ones, so keep the order: `data.js` (`PF`) → `examples.js` (fills in `fw.example`) → `diagrams.js` (`PFDiagrams`) → `slides.js` (`PFSlides`) → `prompt.js` (`PFPrompt`) → `skill.js` (`PFSkill`) → `catalog.js` (`PFUI` shared helpers + `PFHome`) → `detail.js` → `compare.js` → `wizard.js` → `app.js` (router, boots everything). Data is a script rather than JSON fetched at runtime so the site works from `file://`; don't introduce `fetch` for it.
 
 **`data.js` is the single source of truth.** Everything (catalog, detail pages, heatmap, radar, decision-tree links, wizard, prompts) is rendered from `PF.FRAMEWORKS`, `PF.CRITERIA`, `PF.WIZARD`, `PF.PROMPT_LABELS`. Non-obvious coupling:
 - `scores` uses the `s(...)` helper, so values are **positional** in the order of `CRITERIA`. Adding or reordering a criterion means updating every framework's `s(...)` call and any wizard option weights (`w`) that reference criterion ids.
-- Each example slide's `s` field is the index into that framework's `structure` (-1 = not tied to a stage); it drives the stage label in the deck player.
+- Example decks live in `examples.js`, keyed by framework id. Each slide's `s` field is the index into that framework's `structure` (-1 = not tied to a stage, needs a `label`); it drives the stage label and colour in the deck player.
 - The AI prompt is not stored per framework; `prompt.js` `template()` assembles it from `tagline`, `summary`, `structure`, `rules` and `pitfalls`. Placeholders are `{{topic}} {{audience}} {{goal}} {{duration}} {{slideCount}} {{keyMessage}} {{context}}`.
 - The decision tree in `compare.js` (`TREE`) references framework ids directly; renaming an id breaks it.
+
+**Example slides** (`slides.js`): `v: { type, ... }` on a slide picks a renderer in `V` (charts, tables, app/phone mockups, SVG scenes); `visual` is the same thing in words and is what the skill export and screen readers get, so keep the two in step. Marks take a tone (`hi`, `lo`, `good`, `bad`). Everything inside `.slide-frame` is sized in em from a container-query font size, so slides scale as a unit; at frame widths ≤600px they drop the 16:9 ratio and stack. The frame clips overflow and `validate.js` can't see layout, so check new slides in a browser. Example numbers are meant to add up across a deck.
 
 **Agent skill export** (`skill.js`): builds `<id>-presentation/SKILL.md` plus `references/example-outline.md` from the same framework data and zips them with a hand-rolled, uncompressed zip writer. It reuses `PFPrompt.stageList`, `SLIDE_FORMAT` and `CHECKS`. The skill follows the [Agent Skills spec](https://agentskills.io/specification) (folder name must equal `name`; description kept ≤200 chars for claude.ai). The import instructions shown in the builder live in `prompt.js`.
 
